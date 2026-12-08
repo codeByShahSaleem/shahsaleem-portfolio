@@ -171,6 +171,15 @@
                 <path d="M5 12h14M13 5l7 7-7 7"></path>
               </svg>
             </a>
+            <button type="button" class="btn btn-secondary magnetic" data-open-resume>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              <span>Resume</span>
+            </button>
             <button type="button" class="btn btn-ghost copy-email-btn magnetic" data-email="shahsaleem632@gmail.com">
               <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                 <rect x="9" y="9" width="13" height="13" rx="2"></rect>
@@ -677,6 +686,29 @@
           <p class="section-intro">
             Academic foundations, intensive hands-on engineering training, IT operations, and community leadership.
           </p>
+          <div class="journey-resume-actions">
+            <button type="button" class="btn btn-primary magnetic" data-open-resume>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              <span>Preview Resume</span>
+            </button>
+            <a
+              class="btn btn-secondary magnetic resume-download-link"
+              href="resume.pdf"
+              download="Shah_Saleem_Resume.pdf"
+            >
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download PDF</span>
+            </a>
+          </div>
         </div>
 
         <div class="timeline" id="timeline">
@@ -941,6 +973,15 @@
               </a>
             </li>
             <li>
+              <button type="button" class="footer-link-btn" data-open-resume>
+                <span>Resume (PDF)</span>
+                <svg class="footer-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+              </button>
+            </li>
+            <li>
               <button type="button" class="footer-copy-btn copy-email-btn" data-email="shahsaleem632@gmail.com">
                 <svg class="footer-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2"></rect>
@@ -1011,6 +1052,78 @@
           </svg>
         </a>
         <button type="button" class="btn btn-secondary" id="modal-done">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Resume Preview Modal -->
+  <div class="modal-backdrop" id="resume-modal" hidden role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div class="modal-card modal-card-resume">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">CURRICULUM VITAE &middot; PDF</span>
+          <h3 id="resume-modal-title">Shah Saleem &mdash; Resume</h3>
+        </div>
+        <button type="button" class="icon-btn" id="resume-modal-close" aria-label="Close resume preview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="resume-viewer-wrap">
+        <iframe
+          id="resume-frame"
+          class="resume-frame"
+          title="Shah Saleem Resume PDF Preview"
+          loading="lazy"
+        ></iframe>
+
+        <div class="resume-fallback" id="resume-fallback" hidden>
+          <div class="resume-fallback-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <line x1="9" y1="15" x2="15" y2="15"></line>
+            </svg>
+          </div>
+          <h4>Resume PDF not found yet</h4>
+          <p>
+            Place your PDF file as <code>resume.pdf</code> in the portfolio folder (next to <code>index.html</code>) to enable the live preview and download.
+          </p>
+        </div>
+      </div>
+
+      <div class="modal-footer resume-modal-footer">
+        <div class="resume-footer-actions">
+          <a
+            id="resume-download-btn"
+            class="btn btn-primary magnetic resume-download-link"
+            href="resume.pdf"
+            download="Shah_Saleem_Resume.pdf"
+          >
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download PDF</span>
+          </a>
+          <a
+            id="resume-newtab-btn"
+            class="btn btn-secondary magnetic"
+            href="resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Open in New Tab</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10"></path>
+            </svg>
+          </a>
+        </div>
+        <button type="button" class="btn btn-ghost" id="resume-modal-done">Close</button>
       </div>
     </div>
   </div>

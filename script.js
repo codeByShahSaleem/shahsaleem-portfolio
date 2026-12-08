@@ -65,6 +65,11 @@ const PROJECT_DETAILS = {
   }
 };
 
+const RESUME_CONFIG = {
+  filePath: "resume.pdf",
+  downloadName: "Shah_Saleem_Resume.pdf"
+};
+
 const PREFERS_REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const HAS_FINE_POINTER = window.matchMedia("(pointer: fine)").matches;
 let lenisInstance = null;
@@ -77,6 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollProgressBar();
   initProjectFilters();
   initProjectModal();
+  initResumeModal();
   initCopyEmailButtons();
   initContactForm();
   initSpotlightCards();
@@ -380,6 +386,90 @@ function initProjectModal() {
 
   document.querySelectorAll("[data-project-modal]").forEach((btn) => {
     btn.addEventListener("click", () => openModal(btn.getAttribute("data-project-modal")));
+  });
+
+  closeBtn?.addEventListener("click", closeModal);
+  doneBtn?.addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) closeModal();
+  });
+}
+
+/* 7b. Interactive Resume Preview Modal */
+function initResumeModal() {
+  const modal = document.getElementById("resume-modal");
+  const closeBtn = document.getElementById("resume-modal-close");
+  const doneBtn = document.getElementById("resume-modal-done");
+  const frame = document.getElementById("resume-frame");
+  const fallback = document.getElementById("resume-fallback");
+  const downloadBtn = document.getElementById("resume-download-btn");
+  const newTabBtn = document.getElementById("resume-newtab-btn");
+  if (!modal) return;
+
+  let lastTrigger = null;
+
+  // Keep all download / view links synced with RESUME_CONFIG
+  document.querySelectorAll(".resume-download-link").forEach((link) => {
+    link.setAttribute("href", RESUME_CONFIG.filePath);
+    link.setAttribute("download", RESUME_CONFIG.downloadName);
+    link.addEventListener("click", () => {
+      showToast("Downloading resume PDF...");
+    });
+  });
+
+  if (downloadBtn) {
+    downloadBtn.setAttribute("href", RESUME_CONFIG.filePath);
+    downloadBtn.setAttribute("download", RESUME_CONFIG.downloadName);
+  }
+  if (newTabBtn) {
+    newTabBtn.setAttribute("href", RESUME_CONFIG.filePath);
+  }
+
+  const loadPreview = async () => {
+    if (!frame) return;
+    const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
+
+    if (isHttp) {
+      try {
+        const res = await fetch(RESUME_CONFIG.filePath, { method: "HEAD" });
+        if (!res.ok) {
+          if (fallback) fallback.hidden = false;
+          frame.removeAttribute("src");
+          return;
+        }
+      } catch {
+        // Ignore network errors and attempt iframe load directly
+      }
+    }
+
+    if (fallback) fallback.hidden = true;
+    const previewUrl = `${RESUME_CONFIG.filePath}#view=FitH`;
+    if (frame.getAttribute("src") !== previewUrl) {
+      frame.setAttribute("src", previewUrl);
+    }
+  };
+
+  const openModal = (triggerEl) => {
+    lastTrigger = triggerEl || null;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (lenisInstance) lenisInstance.stop();
+    loadPreview();
+    closeBtn?.focus();
+  };
+
+  const closeModal = () => {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if (lenisInstance) lenisInstance.start();
+    lastTrigger?.focus();
+  };
+
+  document.querySelectorAll("[data-open-resume]").forEach((btn) => {
+    btn.addEventListener("click", () => openModal(btn));
   });
 
   closeBtn?.addEventListener("click", closeModal);
